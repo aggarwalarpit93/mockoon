@@ -1,0 +1,321 @@
+{
+  "uuid": "07f8d0fe-eedc-4659-83f7-dd0b51fd4cc0",
+  "lastMigration": 33,
+  "name": "Test",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "101f862c-6297-482c-8187-962d19b9d743",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "users",
+      "responses": [
+        {
+          "uuid": "38e0df9b-c0fc-4924-ab03-fd0f11f086f9",
+          "body": "[\r\n    {\r\n        \"id\": \"1\",\r\n        \"name\": \"Cristian Abshire\",\r\n        \"email\": \"Clinton.Batz22@yahoo.com\",\r\n        \"phone\": \"1-861-930-3751 x0557\",\r\n        \"address\": \"6382 E Maple Street, Armstrongburgh, MN 31280-1118\",\r\n        \"birthdate\": \"Mon Dec 08 2025 03:13:26 GMT+0530 (India Standard Time)\",\r\n        \"isActive\": true\r\n    },\r\n    {\r\n        \"id\": \"2\",\r\n        \"name\": \"Eino Tillman\",\r\n        \"email\": \"Heidi_Kiehn76@hotmail.com\",\r\n        \"phone\": \"(615) 265-8761\",\r\n        \"address\": \"549 Kuhic Trafficway, New Ruthie, AZ 51252-0984\",\r\n        \"birthdate\": \"Mon Nov 17 2025 10:01:26 GMT+0530 (India Standard Time)\",\r\n        \"isActive\": false\r\n    }\r\n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Success Response",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "8833f3c9-267e-43bc-9bfb-cc4adf09ede2",
+          "body": "{ \"response\": \"error\" }",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Error: Unauthorised",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "b5a5772d-cd04-49e7-9ed2-be4c386df109",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "user/:id",
+      "responses": [
+        {
+          "uuid": "ac0b6547-1981-4c52-986e-a5fdd3f4b870",
+          "body": "{\r\n    \"id\": \"1\",\r\n    \"name\": \"Cristian Abshire\",\r\n    \"email\": \"Clinton.Batz22@yahoo.com\",\r\n    \"phone\": \"1-861-930-3751 x0557\",\r\n    \"address\": \"6382 E Maple Street, Armstrongburgh, MN 31280-1118\",\r\n    \"birthdate\": \"Mon Dec 08 2025 03:13:26 GMT+0530 (India Standard Time)\",\r\n    \"isActive\": true\r\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9d92ea41-6fba-42f8-94a3-a5b09525eecd",
+          "body": "{\n  \"status\": \"error\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Error: Unauthorised",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "value": "",
+              "invert": false,
+              "operator": "null"
+            },
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "12",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "874c4330-8bbd-4b3f-8576-a174c6ea0ade",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "healthcheck",
+      "responses": [
+        {
+          "uuid": "4a8b64bb-4033-4a84-856f-ddb36ded9bff",
+          "body": "{\n  \"success\": true\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7457ed16-1c6b-4465-8f49-093557173065",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "industries",
+      "responses": [
+        {
+          "uuid": "b781d0ae-d19a-4718-b3a9-eb57dd17950d",
+          "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Information Technology\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Healthcare\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Finance\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Consulting and Professional Services\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Manufacturing\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Retail\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Construction\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Hospitality and Tourism\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Transportation and Logistics\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Energy and Utilities\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Telecommunications\"\n    },\n    {\n      \"id\": 12,\n      \"name\": \"Marketing and Advertising\"\n    },\n    {\n      \"id\": 13,\n      \"name\": \"Real Estate\"\n    },\n    {\n      \"id\": 14,\n      \"name\": \"Legal Services\"\n    },\n    {\n      \"id\": 15,\n      \"name\": \"Government and Public Administration\"\n    },\n    {\n      \"id\": 16,\n      \"name\": \"Nonprofit and NGOs\"\n    },\n    {\n      \"id\": 17,\n      \"name\": \"Media and Entertainment\"\n    },\n    {\n      \"id\": 18,\n      \"name\": \"Aerospace and Defense\"\n    },\n    {\n      \"id\": 19,\n      \"name\": \"Agriculture\"\n    },\n    {\n      \"id\": 20,\n      \"name\": \"Automotive\"\n    },\n    {\n      \"id\": 21,\n      \"name\": \"Pharmaceuticals\"\n    },\n    {\n      \"id\": 22,\n      \"name\": \"Human Resources\"\n    },\n    {\n      \"id\": 23,\n      \"name\": \"Engineering\"\n    },\n    {\n      \"id\": 24,\n      \"name\": \"Environmental Services\"\n    },\n    {\n      \"id\": 25,\n      \"name\": \"Education\"\n    },\n    {\n      \"id\": 26,\n      \"name\": \"Biotechnology\"\n    },\n    {\n      \"id\": 27,\n      \"name\": \"Consumer Goods\"\n    },\n    {\n      \"id\": 28,\n      \"name\": \"Food and Beverage\"\n    },\n    {\n      \"id\": 29,\n      \"name\": \"Mining and Metals\"\n    },\n    {\n      \"id\": 30,\n      \"name\": \"Sports and Recreation\"\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [
+            {
+              "key": "access-control-allow-headers",
+              "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+            },
+            {
+              "key": "access-control-allow-methods",
+              "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "connection",
+              "value": "close"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json"
+            },
+            {
+              "key": "date",
+              "value": "Thu, 15 Jan 2026 05:52:47 GMT"
+            },
+            {
+              "key": "permissions-policy",
+              "value": "interest-cohort=()"
+            },
+            {
+              "key": "server",
+              "value": "nginx/1.24.0 (Ubuntu)"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "120"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "119"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "1; mode=block"
+            },
+            {
+              "key": "content-length",
+              "value": "1907"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "874c4330-8bbd-4b3f-8576-a174c6ea0ade"
+    },
+    {
+      "type": "route",
+      "uuid": "101f862c-6297-482c-8187-962d19b9d743"
+    },
+    {
+      "type": "route",
+      "uuid": "b5a5772d-cd04-49e7-9ed2-be4c386df109"
+    },
+    {
+      "type": "route",
+      "uuid": "7457ed16-1c6b-4465-8f49-093557173065"
+    }
+  ],
+  "proxyMode": true,
+  "proxyHost": "https://vx.rmgx.in/api/",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "tenant",
+      "value": "veteranx"
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "36efd15c-ae08-4708-b25b-6d4b1165ebba",
+      "id": "2hft",
+      "name": "Comments",
+      "documentation": "",
+      "value": "{\n  \"uuid\": \"{{faker 'string.uuid'}}\",\n  \"firstName\": \"{{faker 'person.firstName'}}\",\n  \"lastName\": \"{{faker 'person.lastName'}}\"\n}"
+    }
+  ],
+  "callbacks": []
+}
